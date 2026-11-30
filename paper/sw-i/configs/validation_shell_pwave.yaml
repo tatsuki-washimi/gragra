@@ -1,0 +1,14 @@
+# Spherical cavity in a finite shell under a plane P wave (new computation with
+# PyPI gragra 0.2.0). Generator: scripts/simulations/validation_shell_pwave.py
+inner_radius_m: 10.0        # cavity radius a
+outer_radius_m: 50.0        # outer radius R (R/a = 5)
+density_kg_m3: 2700.0
+displacement_m: 1.0e-9      # complex phasor amplitude at the cavity centre
+direction: [0.0, 0.0, 1.0]  # propagation = displacement direction (P wave)
+ka_min: 0.01
+ka_max: 6.0
+n_ka: 40
+quadrature:
+  radial_gauss_legendre: 96   # nodes in a < r < R
+  polar_gauss_legendre: 96    # nodes in cos(theta)
+  azimuthal_uniform: 8        # field is axisymmetric about the propagation axis

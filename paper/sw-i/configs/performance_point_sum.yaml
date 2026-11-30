@@ -1,0 +1,12 @@
+# Wall-clock cost of the NumPy reference point summation (new computation with
+# PyPI gragra 0.2.0). Generator: scripts/simulations/performance_point_sum.py
+# Small, single-machine measurement; not a benchmark suite.
+backend: numpy
+# Sources per chunk. With chunk_size unset the first attempt materialised the
+# full N x M interaction arrays and exceeded the 8 GB memcap at N=1e6, M=100.
+chunk_size: 100000
+n_targets: [1, 100]
+n_sources: [1000, 10000, 100000, 1000000]
+repeats: 3
+seed: 20261127
+observables: [point_acceleration, point_gravity_gradient]

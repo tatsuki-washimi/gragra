@@ -1,0 +1,24 @@
+# Common paper style. Figure widths live in scripts/plotting/paper_style.py.
+font.family: serif
+font.size: 9
+axes.labelsize: 9
+axes.titlesize: 9
+xtick.labelsize: 8
+ytick.labelsize: 8
+legend.fontsize: 8
+legend.frameon: False
+lines.linewidth: 1.2
+axes.linewidth: 0.8
+axes.grid: True
+grid.alpha: 0.3
+grid.linewidth: 0.5
+xtick.direction: in
+ytick.direction: in
+xtick.top: True
+ytick.right: True
+figure.dpi: 100
+savefig.dpi: 300
+savefig.bbox: tight
+pdf.fonttype: 42
+mathtext.fontset: stix
+axes.prop_cycle: cycler('color', ['0072B2', 'D55E00', '009E73', 'CC79A7', 'E69F00', '56B4E9', '000000'])

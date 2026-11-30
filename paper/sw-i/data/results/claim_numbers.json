@@ -1,0 +1,227 @@
+{
+ "sphere_errors_finest": {
+  "value": [
+   [
+    0.00010616907647553742,
+    0.0001044682393718841,
+    0.00010009719074897743
+   ],
+   [
+    7.354497921663317e-05,
+    0.00020009619387345072,
+    0.0018495808121457133
+   ]
+  ],
+  "source": "data/results/validation_static.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "rows: targets [2.75R (2.7,0.3,-0.4) m, 1.2R]; cols: [phi, a, Gamma]; h = R/80"
+ },
+ "sphere_errors_R40": {
+  "value": [
+   [
+    5.1194083340089236e-05,
+    5.590630518403491e-05,
+    6.899102091195963e-05
+   ],
+   [
+    0.0001561060505215206,
+    0.0009422179651339903,
+    0.00480419243572955
+   ]
+  ],
+  "source": "data/results/validation_static.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "h = R/40"
+ },
+ "sphere_n_sources": {
+  "value": [
+   552,
+   4224,
+   33552,
+   268096,
+   2144432
+  ],
+  "source": "data/results/validation_static.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": ""
+ },
+ "sphere_mass_rel_error": {
+  "value": [
+   0.05424234304071485,
+   0.008405719430249148,
+   0.0012437469911137367,
+   5.008491792457548e-05,
+   -0.00010658322918144503
+  ],
+  "source": "data/results/validation_static.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": ""
+ },
+ "cuboid_errors_finest": {
+  "value": [
+   [
+    1.131472693316482e-11,
+    5.519312996477775e-11,
+    1.4891958012327287e-10
+   ],
+   [
+    2.4724666758402236e-11,
+    3.175269468296616e-10,
+    1.2168979946123818e-09
+   ]
+  ],
+  "source": "data/results/validation_static.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "rows: [far, near]"
+ },
+ "cuboid_local_order_range": {
+  "value": [
+   3.9865841046082746,
+   8.679445899525833
+  ],
+  "source": "data/results/validation_static.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "log-log slope between successive h"
+ },
+ "cuboid_n_sources": {
+  "value": [
+   192,
+   1536,
+   12288,
+   98304,
+   786432
+  ],
+  "source": "data/results/validation_static.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": ""
+ },
+ "shell_max_rel_error": {
+  "value": {
+   "bulk": 3.660783093675534e-10,
+   "inner_wall": 3.75052504186418e-13,
+   "outer_boundary": 4.33518550412908e-12,
+   "total": 8.277088551822118e-12
+  },
+  "source": "data/results/validation_shell_pwave.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "ka in [0.01, 6]"
+ },
+ "perf_pairs_per_s": {
+  "value": {
+   "point_acceleration": {
+    "min": 13379710.335632356,
+    "max": 20979899.666956823
+   },
+   "point_gravity_gradient": {
+    "min": 4369166.266092689,
+    "max": 8889087.958143357
+   }
+  },
+  "source": "data/results/performance_point_sum.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "cpu=Intel(R) Xeon(R) w7-2475X; numpy backend; chunk_size per config"
+ },
+ "perf_largest_case_s": {
+  "value": {
+   "point_acceleration": 5.955812544096261,
+   "point_gravity_gradient": 22.887661835178733
+  },
+  "source": "data/results/performance_point_sum.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "N=1000000, M=100"
+ },
+ "rayleigh_flat_max_dev_pct": {
+  "value": 0.5217936678715396,
+  "source": "data/input/external/enigma2026/results/seismic_rayleigh_surface__flat_validation__prod.npz",
+  "result_class": "re-plot of saved ENIGMA output",
+  "note": ""
+ },
+ "rayleigh_casegrid_max_dev_pct": {
+  "value": 1.3011632534073447,
+  "source": "data/input/external/enigma2026/results/seismic_rayleigh_surface__case_asds__prod.npz",
+  "result_class": "re-plot of saved ENIGMA output",
+  "note": ""
+ },
+ "rayleigh_hill_ratio_fixed_elevation": {
+  "value": [
+   0.7658301500180776,
+   0.01763873917012277
+  ],
+  "source": "data/input/external/enigma2026/results/seismic_rayleigh_surface__case_asds__prod.npz",
+  "result_class": "re-plot of saved ENIGMA output",
+  "note": "hill/flat at [1 Hz, 10 Hz], target z=-200 m"
+ },
+ "rayleigh_hill_ratio_fixed_overburden": {
+  "value": [
+   1.0186641620537755,
+   1.2501227973422406
+  ],
+  "source": "data/input/external/enigma2026/results/seismic_rayleigh_surface__case_asds__prod.npz",
+  "result_class": "re-plot of saved ENIGMA output",
+  "note": "hill/flat range, target z=0 m"
+ },
+ "api_example": {
+  "value": {
+   "sphere_n_elements": 33552,
+   "sphere_rel_err_acc": 0.0012598644670507616,
+   "shell_n_elements": 32768,
+   "shell_bulk_rel_err": 3.746659402864052e-14
+  },
+  "source": "data/results/api_example.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "Section 4 listing, run as is"
+ },
+ "acoustic_sphere_dev_pct": {
+  "value": {
+   "mean": 0.09106903232342124,
+   "max": 0.3484723625266861
+  },
+  "source": "data/input/external/enigma2026/results/acoustic__transfer_functions__v2__prod.npz",
+  "result_class": "re-plot of saved ENIGMA output",
+  "note": ""
+ },
+ "acoustic_low_freq_ratio": {
+  "value": {
+   "cylinder": 2.906210353532044,
+   "half_cylinder": 2.7757051948790155
+  },
+  "source": "data/input/external/enigma2026/results/acoustic__transfer_functions__v2__prod.npz",
+  "result_class": "re-plot of saved ENIGMA output",
+  "note": "at 1 Hz"
+ },
+ "acoustic_peak_freq_hz": {
+  "value": {
+   "sphere": 33.404849835132445,
+   "cylinder": 18.614066873551213
+  },
+  "source": "data/input/external/enigma2026/results/acoustic__transfer_functions__v2__prod.npz",
+  "result_class": "re-plot of saved ENIGMA output",
+  "note": ""
+ },
+ "darm_corr_uncorr_ratio_range": {
+  "value": [
+   0.7217724829264526,
+   1.3234830455271203
+  ],
+  "source": "data/input/external/enigma2026/kagra_exterior_trial_20261110/kagra_exterior_trial_spectra_64f.npz",
+  "result_class": "dev or standalone script",
+  "note": "correlated/uncorrelated DARM ASD, 1-10 Hz"
+ },
+ "darm_vec_err_max": {
+  "value": 0.000795659319991609,
+  "source": "data/input/external/enigma2026/kagra_exterior_trial_20261110/kagra_exterior_trial_spectra_64f.npz",
+  "result_class": "dev or standalone script",
+  "note": "max relative error of the discretized complex acceleration"
+ },
+ "toba_rel_diff_pct": {
+  "value": {
+   "uncorrected_1Hz": 46.40566887452595,
+   "corrected_1Hz": 0.009674452702368441,
+   "uncorrected_10Hz": 13.904955217464089,
+   "corrected_10Hz": 13.684961701318787
+  },
+  "source": "data/input/external/enigma2026/toba_exterior_20261110/toba_exterior_spectra.csv",
+  "result_class": "dev or standalone script",
+  "note": ""
+ }
+}

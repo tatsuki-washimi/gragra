@@ -1,0 +1,4 @@
+{
+  "darm": {"radius_m": 1000, "shells": 50, "spatial_order": 19, "wave_order": 59, "direction_batch": 8},
+  "toba": {"radius_m": 2500, "shells": 100, "spatial_order": 41, "wave_order": 15, "direction_batch": 4}
+}
