@@ -13,6 +13,11 @@ MM = 1 / 25.4
 WIDTH_SINGLE = 90 * MM
 WIDTH_ONE_HALF = 140 * MM
 WIDTH_DOUBLE = 190 * MM
+# \textwidth of the current elsarticle preprint 12pt build (390 pt = 137.2 mm). All
+# figures are included at this width. A figure drawn WIDTH_SINGLE wide is enlarged by
+# about 1.5 (the reference layout of Figs. 6 and 8); schematics are drawn at this
+# width so that their font sizes are the printed sizes. Provisional, like the widths above.
+WIDTH_TEXT = 390 / 72.27 * 25.4 * MM
 STYLE = Path(__file__).with_name("paper.mplstyle")
 FIGURES_DIR = Path(__file__).resolve().parents[2] / "figures"
 
@@ -24,6 +29,13 @@ def use_style():
 def figure(width=WIDTH_SINGLE, aspect=0.75, **kw):
     use_style()
     return plt.subplots(figsize=(width, width * aspect), **kw)
+
+
+def panel_tag(ax, label, x=0.02, y=0.96, ha="left", va="top", **kw):
+    """Panel label inside the axes (used instead of a title on stacked panels)."""
+    kw.setdefault("fontsize", 9)
+    kw.setdefault("bbox", dict(facecolor="white", edgecolor="none", pad=1.0, alpha=0.85))
+    return ax.text(x, y, label, transform=ax.transAxes, ha=ha, va=va, zorder=6, **kw)
 
 
 RESULT_CLASSES = (

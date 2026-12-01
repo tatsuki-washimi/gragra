@@ -12,6 +12,7 @@ Input: data/results/detector_recompute.npz. This script does no computation.
 from pathlib import Path
 
 import numpy as np
+from matplotlib.lines import Line2D
 
 import paper_style as ps
 
@@ -22,26 +23,33 @@ RESULT = ROOT / "data/results/detector_recompute.npz"
 
 def main():
     k = np.load(RESULT)
-    fig, (ax, axt) = ps.figure(ps.WIDTH_DOUBLE, aspect=0.36, ncols=2)
+    # Two stacked panels sharing the frequency axis, drawn WIDTH_SINGLE wide like Fig. 8.
+    # Both panels: analytic reference = solid black line, corrected point sum = circles,
+    # point sum without the exterior correction = grey dotted line; (a) adds the
+    # corrected uncorrelated (diagonal-CSD) sum as an orange dashed line.
+    fig, (ax, axt) = ps.figure(ps.WIDTH_SINGLE, aspect=1.0, nrows=2, sharex=True,
+                               layout="constrained")
     f = k["frequency_hz"]
-    ax.loglog(f, k["darm_corrected_corr_asd"], "-", color="C0", label="correlated (full CSD)")
-    ax.loglog(f, k["darm_corrected_uncorr_asd"], "--", color="C1", label="uncorrelated (diagonal CSD)")
-    ax.loglog(f, k["darm_analytic_corr_asd"], "k-", lw=1.3, label="analytic correlated reference")
-    ax.loglog(f, k["darm_raw_corr_asd"], "--", color="C3", lw=1.1, label="correlated, no exterior correction")
-    ax.set_xlabel("frequency [Hz]")
-    ax.set_ylabel(r"DARM strain ASD [Hz$^{-1/2}$]")
-    ax.set_title("(a) four-mirror interferometer, P-wave bulk")
-    ax.legend(fontsize=6)
-    ft = f
-    axt.loglog(ft, k["toba_analytic_strain_asd"], "k-", label="closed form (infinite medium)")
-    axt.loglog(ft[::3], k["toba_corrected_strain_asd"][::3], "o", ms=3, mfc="none", color="C0",
-               label="point sum + exterior correction")
-    axt.loglog(ft, k["toba_raw_strain_asd"], ":", color="0.4", label="point sum, no correction")
+    mk = dict(ls="none", marker="o", ms=3.2, mfc="none", mew=0.9, color="C0")
+    ax.loglog(f, k["darm_analytic_corr_asd"], "k-", lw=1.1)
+    ax.loglog(f[::3], k["darm_corrected_corr_asd"][::3], **mk)
+    ax.loglog(f, k["darm_corrected_uncorr_asd"], "--", color="C1", lw=1.1)
+    ax.loglog(f, k["darm_raw_corr_asd"], ":", color="0.4", lw=1.3)
+    ax.set_ylabel("DARM strain ASD\n" r"[Hz$^{-1/2}$]")
+    ps.panel_tag(ax, "(a) four-mirror interferometer, DARM", x=0.97, ha="right", fontsize=8)
+    axt.loglog(f, k["toba_analytic_strain_asd"], "k-", lw=1.1)
+    axt.loglog(f[::3], k["toba_corrected_strain_asd"][::3], **mk)
+    axt.loglog(f, k["toba_raw_strain_asd"], ":", color="0.4", lw=1.3)
     axt.set_xlabel("frequency [Hz]")
-    axt.set_ylabel(r"GW-equivalent strain ASD [Hz$^{-1/2}$]")
-    axt.set_title(r"(b) torsion-bar antenna, $\Gamma_{xy}$, P-wave bulk")
-    axt.legend(fontsize=6)
-    fig.subplots_adjust(wspace=0.32)
+    axt.set_ylabel("GW-equivalent strain\n" r"ASD [Hz$^{-1/2}$]")
+    ps.panel_tag(axt, r"(b) torsion-bar antenna, $\Gamma_{xy}$", x=0.97, ha="right", fontsize=8)
+    handles = [Line2D([], [], color="k", lw=1.1, label="analytic reference"),
+               Line2D([], [], **mk, label="point sum + ext. correction"),
+               Line2D([], [], color="C1", ls="--", lw=1.1, label="(a) uncorrelated, corrected"),
+               Line2D([], [], color="0.4", ls=":", lw=1.3, label="no exterior correction")]
+    fig.legend(handles=handles, loc="outside upper center", ncol=2, fontsize=7,
+               handlelength=2.0, columnspacing=1.0)
+    fig.align_ylabels([ax, axt])
     meta = {
         "result_class": "new computation with v0.2.0",
         "plotter": "scripts/plotting/plot_detector_applications.py",

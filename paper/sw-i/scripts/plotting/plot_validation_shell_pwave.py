@@ -32,8 +32,9 @@ def main():
         axr.loglog(ka, np.maximum(d[f"rel_{key}"], 1e-16), "-", color=f"C{i}")
     ax.plot([], [], "o", ms=3, mfc="none", color="0.3", label="GraGra point sum")
     ax.set_ylabel(r"$|a_z| / (4\pi G\rho_0\,|\xi_0|)$")
-    ax.set_ylim(1e-6, 5)
-    ax.legend(fontsize=5.5, loc="lower left", ncol=1)
+    # Extra decade below the data keeps the legend clear of the low-ka curves.
+    ax.set_ylim(1e-7, 5)
+    ax.legend(fontsize=6, loc="lower left", ncol=1, borderaxespad=0.3)
     axr.set_ylabel("rel. error")
     axr.set_xlabel(r"$k a$  ($R/a = %g$)" % (cfg["outer_radius_m"] / cfg["inner_radius_m"]))
     meta = {
@@ -42,6 +43,7 @@ def main():
         "inputs": ["data/results/validation_shell_pwave.npz"],
         "generator": "scripts/simulations/validation_shell_pwave.py",
         "note": "G used only for normalisation (CODATA 2018 value, as gragra.constants.G_SI)",
+        "units": "|a_z|/(4 pi G rho_0 |xi_0|) and relative error dimensionless; ka dimensionless",
     }
     print(ps.save(fig, "fig_validation_shell_pwave", meta=meta))
 

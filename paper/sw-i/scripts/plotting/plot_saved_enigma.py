@@ -35,25 +35,26 @@ def rayleigh():
     cases = np.load(RAY_CASES)
     settings = json.loads(str(cases["settings_json"]))
     f = flat["frequency_hz"]
-    fig, (ax, axr) = ps.figure(ps.WIDTH_DOUBLE, aspect=0.36, ncols=2)
+    # Fig. 8 layout: ASD on top, numerical deviation below, shared frequency axis.
+    fig, (ax, axr) = ps.figure(ps.WIDTH_SINGLE, aspect=1.05, nrows=2, sharex=True,
+                               layout="constrained", gridspec_kw={"height_ratios": [2, 1]})
     ax.loglog(f, flat["exact_asd"], "k-", label=r"flat, closed form ($\gamma=1$)")
     ax.loglog(f[::3], flat["num_asd"][::3], "o", ms=3, mfc="none", color="C0", label="flat, GraGra quadrature")
     fc = cases["frequency_hz"]
     ax.loglog(fc, cases["asd_case2"], "-", color="C1", label="hill, target at $z=-200$ m")
     ax.loglog(fc, cases["asd_case3"], "--", color="C2", label="hill, target at $z=0$ m")
-    ax.set_xlabel("frequency [Hz]")
     ax.set_ylabel(r"$S_{a_x}^{1/2}$ [m s$^{-2}$ Hz$^{-1/2}$]")
-    ax.set_title("(a) Surface-displacement contribution")
-    ax.legend(fontsize=6)
+    ps.panel_tag(ax, "(a) surface-displacement term", x=0.97, ha="right", fontsize=8)
+    ax.legend(fontsize=6.5, loc="lower left")
     axr.semilogx(f, 100 * (flat["num_asd"] / flat["exact_asd"] - 1), "-", color="C0", label="flat validation")
     axr.semilogx(fc, 100 * (cases["asd_case1"] / cases["exact_flat_asd"] - 1), "--", color="0.4",
                  label="flat, case grid")
     axr.set_xlabel("frequency [Hz]")
-    axr.set_ylabel("deviation [%]")
+    axr.set_ylabel("deviation\nfrom flat [%]")
     axr.set_ylim(-0.7, 1.5)
-    axr.set_title("(b) Deviation from the flat closed form")
-    axr.legend(fontsize=6)
-    fig.subplots_adjust(wspace=0.3)
+    ps.panel_tag(axr, "(b)", x=0.02, fontsize=8)
+    axr.legend(fontsize=6.5, loc="upper left", bbox_to_anchor=(0.1, 1.0))
+    fig.align_ylabels([ax, axr])
     hill = settings["cases"][1]["hill"]
     meta = {
         "result_class": "re-plot of saved ENIGMA output",
