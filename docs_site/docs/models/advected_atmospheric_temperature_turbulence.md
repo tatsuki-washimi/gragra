@@ -49,7 +49,7 @@ $$
 where the dimensionless geometric-Bessel factor \(B(x, \theta)\) is:
 
 $$
-B(x, \theta) = e^{-2x} \left[\cos^2\theta \left(K_1^2(x) - K_0^2(x)\right) + \frac{1}{2} \sin^2\theta \left(K_0(x) K_2(x) - K_1^2(x)\right)\right]
+B(x, \theta) = \left[\cos^2\theta \left(K_1^2(x) - K_0^2(x)\right) + \frac{1}{2} \sin^2\theta \left(K_0(x) K_2(x) - K_1^2(x)\right)\right]
 $$
 
 Here \(K_n(x)\) are modified Bessel functions of the second kind.
@@ -125,7 +125,7 @@ $$
 where the dimensionless geometric-Bessel factor \(B(x, \theta)\) is:
 
 $$
-B(x, \theta) = e^{-2x} \left[\cos^2\theta \left(K_1^2(x) - K_0^2(x)\right) + \frac{1}{2} \sin^2\theta \left(K_0(x) K_2(x) - K_1^2(x)\right)\right]
+B(x, \theta) = \left[\cos^2\theta \left(K_1^2(x) - K_0^2(x)\right) + \frac{1}{2} \sin^2\theta \left(K_0(x) K_2(x) - K_1^2(x)\right)\right]
 $$
 
 Here \(K_n(x)\) are modified Bessel functions of the second kind.

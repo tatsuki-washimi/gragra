@@ -44,6 +44,7 @@ mkdir -p figures
 
 Plotters write PDFs and provenance JSON files under `figures/`. The files in
 `data/results/` identify their generator, configuration, GraGra version and units.
+Text-width artwork uses 390 TeX pt (approximately 137.2 mm) in the provisional preprint layout.
 The detector calculation uses standalone exterior corrections and detector
 conversions outside GraGra v0.2.0. The configurations describe idealized cases.
 

@@ -200,28 +200,38 @@
  },
  "darm_corr_uncorr_ratio_range": {
   "value": [
-   0.7217724829264526,
-   1.3234830455271203
+   0.726564044928302,
+   1.3234856744237515
   ],
-  "source": "data/input/external/enigma2026/kagra_exterior_trial_20261110/kagra_exterior_trial_spectra_64f.npz",
-  "result_class": "dev or standalone script",
-  "note": "correlated/uncorrelated DARM ASD, 1-10 Hz"
+  "source": "data/results/detector_recompute.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "corrected correlated/uncorrelated DARM ASD, 1-10 Hz"
  },
- "darm_vec_err_max": {
-  "value": 0.000795659319991609,
-  "source": "data/input/external/enigma2026/kagra_exterior_trial_20261110/kagra_exterior_trial_spectra_64f.npz",
-  "result_class": "dev or standalone script",
-  "note": "max relative error of the discretized complex acceleration"
+ "darm_max_rel_diff_pct": {
+  "value": {
+   "corr": 0.07650907539753504,
+   "uncorr": 0.07713457907185806
+  },
+  "source": "data/results/detector_recompute.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "maximum relative ASD difference from analytic CSD reference"
+ },
+ "darm_ratio_max_rel_diff_pct": {
+  "value": 0.0006250215665581926,
+  "source": "data/results/detector_recompute.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "maximum relative difference of ASD ratios"
  },
  "toba_rel_diff_pct": {
   "value": {
-   "uncorrected_1Hz": 46.40566887452595,
-   "corrected_1Hz": 0.009674452702368441,
-   "uncorrected_10Hz": 13.904955217464089,
-   "corrected_10Hz": 13.684961701318787
+   "uncorrected_1Hz": 46.41473876949404,
+   "corrected_1Hz": 0.0006045577407132185,
+   "uncorrected_10Hz": 0.28090639466644696,
+   "corrected_10Hz": 0.057421011137503974,
+   "corrected_max": 0.057421011137503974
   },
-  "source": "data/input/external/enigma2026/toba_exterior_20261110/toba_exterior_spectra.csv",
-  "result_class": "dev or standalone script",
-  "note": ""
+  "source": "data/results/detector_recompute.npz",
+  "result_class": "new computation with v0.2.0",
+  "note": "absolute relative differences from analytic strain ASD"
  }
 }
